@@ -164,6 +164,10 @@ The tests cover content validation, search ranking (including the three question
 - It does not log the text of queries. It logs only the tool name and the number of results.
 - It has no built-in rate limiting. Put it behind your usual reverse proxy if you expose it publicly.
 
+## Security
+
+Report vulnerabilities by email: see [SECURITY.md](SECURITY.md).
+
 ## License
 
 - Code: MIT, see [LICENSE](LICENSE).

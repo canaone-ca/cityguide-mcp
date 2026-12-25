@@ -1,5 +1,7 @@
 # cityguide-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-canaone-ca-cityguide-mcp-f5e72b06/badge.svg)](https://www.tensorblock.co/mcp/servers/github-canaone-ca-cityguide-mcp-f5e72b06)
+
 **Let ChatGPT and Claude answer from your own city guides, and link back to your pages.**
 
 cityguide-mcp is a small, read-only [MCP](https://modelcontextprotocol.io/) server. Point it at a folder of Markdown or JSON guides and an AI assistant can search them, open them and quote them with a link to the page on your site. If your guides have nothing on a topic, the search returns nothing, so the assistant can say so instead of guessing.

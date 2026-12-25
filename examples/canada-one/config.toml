@@ -1,0 +1,79 @@
+# Example configuration: six published guides from Canada One (https://canaone.ca), in English and Russian.
+# The guide texts are licensed CC BY 4.0, see LICENSE in this folder. Copy this folder to start your own city.
+
+[site]
+name = "Canada One guides (example)"
+base_url = "https://canaone.ca"
+description = "Practical guides for people living in or moving to Canada: airports, documents, winter parking, utilities and health care."
+
+[languages]
+available = ["en", "ru"]
+default = "en"
+
+[paths]
+content = "content"            # relative to this file
+index = "build/index.sqlite"   # relative to this file; override with CITYGUIDE_INDEX
+
+[[cities]]
+key = "toronto"
+names = { en = "Toronto", ru = "Торонто" }
+aliases = ["gta"]
+
+[[cities]]
+key = "vancouver"
+names = { en = "Vancouver", ru = "Ванкувер" }
+
+[[cities]]
+key = "montreal"
+names = { en = "Montreal", ru = "Монреаль" }
+
+[[cities]]
+key = "calgary"
+names = { en = "Calgary", ru = "Калгари" }
+aliases = ["yyc"]
+
+[[cities]]
+key = "ottawa"
+names = { en = "Ottawa", ru = "Оттава" }
+
+[[cities]]
+key = "edmonton"
+names = { en = "Edmonton", ru = "Эдмонтон" }
+
+[[cities]]
+key = "winnipeg"
+names = { en = "Winnipeg", ru = "Виннипег" }
+
+[[sections]]
+key = "airports"
+names = { en = "Airports", ru = "Аэропорты" }
+
+[[sections]]
+key = "documents"
+names = { en = "Documents", ru = "Документы" }
+
+[[sections]]
+key = "city"
+names = { en = "City services", ru = "Город" }
+
+[[sections]]
+key = "housing"
+names = { en = "Housing", ru = "Жильё" }
+
+[[sections]]
+key = "health"
+names = { en = "Health", ru = "Здоровье" }
+
+[search]
+# A query word that starts with a key also matches the listed words.
+synonyms = { doctor = ["physician", "clinic"], bus = ["transit"], hydro = ["electricity"], tow = ["towing"], "врач" = ["клиника"], "свет" = ["электричество"] }
+stopwords = ["the", "a", "an", "and", "or", "of", "to", "in", "on", "for", "how", "what", "where", "when", "do", "does", "can", "i", "my", "is", "are", "get",
+             "и", "в", "во", "на", "с", "со", "по", "к", "у", "о", "об", "от", "до", "для", "как", "где", "когда", "что", "мне", "я", "ли", "это", "можно"]
+
+[server]
+host = "127.0.0.1"   # override with CITYGUIDE_HOST (use 0.0.0.0 in Docker)
+port = 8000          # override with CITYGUIDE_PORT
+path = "/mcp"
+# Host headers the server accepts (DNS-rebinding protection). Add your public domain here or in CITYGUIDE_ALLOWED_HOSTS.
+allowed_hosts = ["127.0.0.1:*", "localhost:*"]
+max_text_chars = 12000

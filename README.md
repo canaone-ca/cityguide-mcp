@@ -126,6 +126,28 @@ From the [Claude Code MCP docs](https://code.claude.com/docs/en/mcp). This also 
 claude mcp add --transport http cityguide http://127.0.0.1:8000/mcp
 ```
 
+### Local clients over stdio
+
+With `--stdio` the client starts the server itself and talks to it over standard input and output. No port is opened. Run `./run.sh` once first so that the virtual environment exists, then use the full path in your client's settings:
+
+```json
+{
+  "mcpServers": {
+    "cityguide": { "command": "/path/to/cityguide-mcp/run.sh", "args": ["--stdio"] }
+  }
+}
+```
+
+The same with Docker:
+
+```json
+{
+  "mcpServers": {
+    "cityguide": { "command": "docker", "args": ["run", "-i", "--rm", "cityguide-mcp", "python", "-m", "cityguide_mcp.server", "--stdio"] }
+  }
+}
+```
+
 ## Tests
 
 ```bash
@@ -133,7 +155,7 @@ claude mcp add --transport http cityguide http://127.0.0.1:8000/mcp
 .venv/bin/python -m pytest -q
 ```
 
-The tests cover content validation, search ranking (including the three questions above), all three tools in process, and a full Streamable HTTP round trip with the official MCP client.
+The tests cover content validation, search ranking (including the three questions above), all three tools in process, and full Streamable HTTP and stdio round trips with the official MCP client.
 
 ## What this server does not do
 

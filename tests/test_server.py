@@ -76,3 +76,22 @@ def test_streamable_http_end_to_end(demo):
     finally:
         proc.terminate()
         proc.wait(timeout=10)
+
+
+@pytest.mark.anyio
+async def test_stdio_end_to_end(demo):
+    """The official client starts the server over stdio; anything but the protocol on stdout would break the session."""
+    from mcp import ClientSession, StdioServerParameters
+    from mcp.client.stdio import stdio_client
+    index_path = demo.index_path.parent / 'stdio.sqlite'   # no index yet: the server builds it before serving
+    env = dict(os.environ, CITYGUIDE_INDEX=str(index_path), PYTHONPATH=str(ROOT))
+    cfg_path = demo.content_dir.parent / 'config.toml'
+    params = StdioServerParameters(command=sys.executable, env=env,
+                                   args=['-m', 'cityguide_mcp.server', '--config', str(cfg_path), '--stdio'])
+    async with stdio_client(params) as (read, write):
+        async with ClientSession(read, write) as session:
+            await session.initialize()
+            assert len((await session.list_tools()).tools) == 3
+            found = await session.call_tool('search_guides', {'query': 'SIN documents for temporary residents'})
+            assert found.structuredContent['results'][0]['url'] == 'https://canaone.ca/en/kanada/sin/'
+    assert index_path.exists()

@@ -191,8 +191,9 @@ def create_server(cfg: config_mod.Config) -> FastMCP:
 
 
 def main(argv=None) -> int:
-    ap = argparse.ArgumentParser(description='Run the city guide MCP server (Streamable HTTP)')
+    ap = argparse.ArgumentParser(description='Run the city guide MCP server (Streamable HTTP by default)')
     ap.add_argument('--config', default=config_mod.default_path())
+    ap.add_argument('--stdio', action='store_true', help='talk over stdin/stdout instead of HTTP, for local MCP clients')
     args = ap.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format='%(asctime)s %(message)s')
     for noisy in ('mcp', 'mcp.server', 'mcp.server.lowlevel.server', 'uvicorn.access', 'httpx'):
@@ -210,6 +211,10 @@ def main(argv=None) -> int:
             return 1
         log.info('indexed %d guides -> %s', n, cfg.index_path)
     mcp = create_server(cfg)
+    if args.stdio:
+        log.info('serving %s over stdio', cfg.name)   # logs go to stderr; stdout carries the protocol
+        mcp.run(transport='stdio')
+        return 0
     log.info('serving %s on http://%s:%d%s', cfg.name, cfg.host, cfg.port, cfg.path)
     mcp.run(transport='streamable-http')
     return 0

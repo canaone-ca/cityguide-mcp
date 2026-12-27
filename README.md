@@ -1,18 +1,14 @@
+![cityguide-mcp](assets/banner.png)
+
 # cityguide-mcp
 
-**Let ChatGPT and Claude answer from your own city guides, and link back to your pages.**
+Let ChatGPT and Claude search your city guides and link readers to the page that answers their question.
 
-cityguide-mcp is a small, read-only [MCP](https://modelcontextprotocol.io/) server. Point it at a folder of Markdown or JSON guides and an AI assistant can search them, open them and quote them with a link to the page on your site. If your guides have nothing on a topic, the search returns nothing, so the assistant can say so instead of guessing.
+**[Run the live demo locally](#run-it-one-command)** · [See sample results](docs/example.png) · [Browse example guides](examples/canada-one/content/)
 
-Questions it answers from the bundled example:
+[![Code MIT](https://img.shields.io/badge/Code-MIT-156457)](LICENSE) [![Examples CC BY 4.0](https://img.shields.io/badge/Examples-CC%20BY%204.0-156457)](examples/canada-one/LICENSE) [![Release v1.1.0](https://img.shields.io/badge/Release-v1.1.0-0E3B3B)](https://github.com/canaone-ca/cityguide-mcp/releases/tag/v1.1.0)
 
-- *How do I get from Calgary airport to downtown by bus?*
-- *How do I get a SIN as a temporary resident?*
-- *What is the fine for parking on a snow route in Winnipeg?*
-
-![Real answers from the bundled example](docs/example.png)
-
-**Live example:** [Canada One](https://canaone.ca/) publishes Russian and English guides for newcomers to Canada. Six of them ship here as the example, in both languages.
+![Search results from the bundled city guides](assets/demo.png)
 
 ## Run it (one command)
 
@@ -24,7 +20,7 @@ git clone https://github.com/canaone-ca/cityguide-mcp.git && cd cityguide-mcp &&
 
 `run.sh` creates a virtual environment on the first run, installs the requirements, builds the search index and serves the example at `http://127.0.0.1:8000/mcp`. Nothing else is needed: no database, no API keys, no connection to any website.
 
-Check it from a second terminal with the official MCP client:
+In a second terminal, open the repository folder and run the bundled demo. The client searches for a guide, opens the result and prints its link.
 
 ```bash
 .venv/bin/python scripts/smoke_client.py http://127.0.0.1:8000/mcp
@@ -36,6 +32,18 @@ Or open it in the [MCP Inspector](https://modelcontextprotocol.io/docs/tools/ins
 ```bash
 npx @modelcontextprotocol/inspector --server-url http://127.0.0.1:8000/mcp --transport http
 ```
+
+### What you can ask
+
+cityguide-mcp is a small, read-only [MCP](https://modelcontextprotocol.io/) server. Point it at a folder of Markdown or JSON guides and an AI assistant can search them, open them and quote them with a link to the page on your site. If your guides have nothing on a topic, the search returns nothing, so the assistant can say so instead of guessing.
+
+Questions it answers from the bundled example:
+
+- *How do I get from Calgary airport to downtown by bus?*
+- *How do I get a SIN as a temporary resident?*
+- *What is the fine for parking on a snow route in Winnipeg?*
+
+[Canada One](https://canaone.ca/) publishes Russian and English guides for newcomers to Canada. Six of them ship here as the example, in both languages.
 
 ### With Docker
 

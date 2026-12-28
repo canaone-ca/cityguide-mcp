@@ -2,6 +2,8 @@
 
 # cityguide-mcp
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-canaone-ca-cityguide-mcp-f5e72b06/badge.svg)](https://www.tensorblock.co/mcp/servers/github-canaone-ca-cityguide-mcp-f5e72b06)
+
 Let ChatGPT and Claude search your city guides and link readers to the page that answers their question.
 
 **[Run the live demo locally](#run-it-one-command)** · [See sample results](docs/example.png) · [Browse example guides](examples/canada-one/content/)
